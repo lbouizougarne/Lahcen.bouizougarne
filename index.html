@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV — Lahcen Bouizougarne — Chargé formation & carrière</title>
+<style>
+  :root{
+    --navy:#0a2463; --accent:#f28a00; --text:#23262b; --muted:#5c6270;
+    --line:#dfe3ea; --soft:#f6f8fb;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.2pt; line-height:1.38; color:var(--text);
+    background:#eceef2;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .sheet{
+    width:210mm; min-height:297mm; margin:18px auto; background:#fff;
+    padding:14mm 14mm 12mm; box-shadow:0 4px 22px rgba(0,0,0,.13);
+  }
+  .cv-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:18px; border-bottom:2.2px solid var(--navy); padding-bottom:9px;
+  }
+  .name{
+    margin:0; font-size:26px; line-height:1.04; font-weight:800;
+    letter-spacing:.03em; color:var(--navy); text-transform:uppercase;
+  }
+  .role{
+    margin:5px 0 0; font-size:9.6px; font-weight:700; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent);
+  }
+  .contact{font-size:9.2px; color:var(--muted); text-align:right; line-height:1.6;}
+  .contact strong{color:var(--navy); font-weight:600;}
+
+  h2.sec{
+    position:relative; margin:15px 0 8px; padding-bottom:4px;
+    font-size:10.5px; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--navy);
+    border-bottom:1.4px solid var(--navy);
+    break-after:avoid; page-break-after:avoid;
+  }
+  h2.sec::after{
+    content:""; position:absolute; left:0; bottom:-1.4px;
+    width:46px; height:1.4px; background:var(--accent);
+  }
+  .profil{font-size:10px; margin:0; color:#33363c; text-align:justify;}
+
+  /* --- Compétences par blocs --- */
+  .skill-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 20px;}
+  .skill-block{
+    background:var(--soft); border:1px solid var(--line);
+    border-radius:7px; padding:7px 11px 8px;
+    break-inside:avoid;
+  }
+  .skill-block h3{
+    margin:0 0 4px; font-size:8.6px; font-weight:800;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--accent);
+  }
+  .skill-block ul{margin:0; padding-left:14px;}
+  .skill-block li{font-size:9.4px; margin-bottom:2px; break-inside:avoid;}
+  .skill-block li::marker{color:var(--navy);}
+  .skill-block li strong{color:var(--navy); font-weight:600;}
+
+  .pills{display:flex; gap:7px; flex-wrap:wrap; margin-top:3px;}
+  .pill{
+    font-size:9.2px; font-weight:600; color:var(--navy);
+    background:var(--soft); border:1px solid var(--line);
+    border-radius:20px; padding:2px 11px;
+  }
+
+  /* --- Expériences --- */
+  .xp{margin-bottom:13px;}
+  .xp-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:10px; break-inside:avoid;
+  }
+  .xp-left{display:flex; gap:9px; align-items:flex-start;}
+  .xp-left > div{min-width:0;}
+  .xp-role{margin:0; font-size:12.3px; font-weight:700; color:var(--navy); line-height:1.22;}
+  .xp-sub{margin:2px 0 0; font-size:9.2px; color:var(--muted); font-style:italic;}
+  .xp-date{
+    flex:0 0 auto; font-size:9.1px; font-weight:700; color:var(--navy);
+    background:var(--soft); border:1px solid var(--line);
+    border-radius:20px; padding:2.5px 10px; white-space:nowrap;
+  }
+  ul.xp-list{margin:7px 0 0; padding-left:16px;}
+  ul.xp-list li{margin-bottom:3px; font-size:9.8px; break-inside:avoid;}
+  ul.xp-list li::marker{color:var(--accent);}
+  ul.xp-list li strong{color:var(--navy); font-weight:600;}
+  ul.xp-list ul{margin:3px 0 3px; padding-left:15px;}
+  ul.xp-list ul li{font-size:9.5px;}
+
+  /* --- Sous-missions Konecta --- */
+  .sub{
+    margin-top:9px; padding-left:11px; border-left:2px solid var(--line);
+    break-inside:avoid;
+  }
+  .sub-head{display:flex; align-items:center; gap:7px;}
+  .sub-role{font-size:10.3px; font-weight:700; color:#15181d;}
+  .sub ul{margin:5px 0 0; padding-left:15px;}
+  .sub ul li{font-size:9.5px; margin-bottom:2.5px; break-inside:avoid;}
+  .sub ul li::marker{color:var(--accent);}
+
+  .logo{flex:0 0 auto; line-height:0;}
+  .brand{
+    display:inline-flex; align-items:center; justify-content:center;
+    height:20px; padding:0 7px; border-radius:5px;
+    font-size:8.6px; font-weight:800; letter-spacing:.04em;
+    color:#fff; white-space:nowrap; line-height:1;
+  }
+  .brand.sm{height:17px; padding:0 6px; font-size:7.4px;}
+
+  .inline-list{margin:0; padding-left:16px;}
+  .inline-list li{font-size:9.8px; margin-bottom:2px;}
+  .inline-list li::marker{color:var(--accent);}
+  .formation-item{font-size:10px; margin:0;}
+  .formation-item strong{color:var(--navy);}
+  .formation-item span{color:var(--muted); font-size:9.4px;}
+
+  .print-bar{
+    position:fixed; right:18px; bottom:18px; z-index:99;
+    display:flex; align-items:center; gap:10px;
+  }
+  .print-bar button{
+    font:600 12.5px/1 "Segoe UI",Arial,sans-serif; color:#fff;
+    background:var(--accent); border:0; border-radius:24px;
+    padding:11px 20px; cursor:pointer; box-shadow:0 4px 14px rgba(242,138,0,.4);
+  }
+  .print-bar button:hover{background:#dc7c00;}
+  .tip{
+    position:fixed; left:18px; bottom:18px; z-index:99;
+    font:500 11px/1.5 "Segoe UI",Arial,sans-serif; color:#40454f;
+    background:#fff; border:1px solid var(--line); border-radius:8px;
+    padding:9px 13px; max-width:270px; box-shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+
+  @page{ size:A4; margin:11mm 13mm; }
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto; min-height:auto; margin:0; padding:0; box-shadow:none;}
+    .print-bar,.tip{display:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="tip">
+  <strong>Export PDF :</strong> Ctrl+P → Destination « Enregistrer au format PDF » → cocher <em>Graphiques d'arrière-plan</em>.
+</div>
+<div class="print-bar"><button onclick="window.print()">⬇ Télécharger en PDF</button></div>
+
+<div class="sheet">
+
+  <!-- ══════════ EN-TÊTE ══════════ -->
+  <header class="cv-head">
+    <div>
+      <h1 class="name">Lahcen<br>Bouizougarne</h1>
+      <p class="role">Formateur · Ingénierie de formation · E-learning</p>
+    </div>
+    <div class="contact">
+      <strong>+212 601 032 299</strong><br>
+      Bouizougarne.Lahcen@gmail.com<br>
+      Mohammedia, Maroc
+    </div>
+  </header>
+
+  <!-- ══════════ ACCROCHE ══════════ -->
+  <h2 class="sec">Profil</h2>
+  <p class="profil">
+    Formateur depuis 17 ans, aujourd'hui en charge de la formation produits, commerciale et SAV
+    chez 07ZR — plateforme de distribution leader en Europe sur les pièces et équipements automobiles,
+    avec des partenaires internationaux. J'interviens sur l'ensemble de la chaîne : identifier les
+    besoins, construire et planifier les actions de formation, les déployer en présentiel et en
+    e-learning, puis en mesurer l'efficacité. J'accompagne également les collaborateurs dans leur
+    montée en compétences (intégration, coaching, écoutes, suivi individualisé).
+  </p>
+
+  <!-- ══════════ COMPÉTENCES ══════════ -->
+  <h2 class="sec">Compétences</h2>
+  <div class="skill-grid">
+
+    <div class="skill-block">
+      <h3>Ingénierie de formation</h3>
+      <ul>
+        <li><strong>Identification et analyse des besoins</strong> en formation</li>
+        <li><strong>Élaboration du plan de formation</strong> et des plans d'actions</li>
+        <li>Conception de parcours et de <strong>modules de formation</strong></li>
+        <li>Élaboration de <strong>synopsis</strong> et de livrables pédagogiques</li>
+        <li>Animation des formations <strong>initiales et continues</strong></li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <h3>Pilotage &amp; E-learning</h3>
+      <ul>
+        <li><strong>Administration de plateformes e-learning (LMS)</strong> : profils, accès, inscriptions</li>
+        <li>Création de <strong>quiz</strong> et suivi des passages</li>
+        <li><strong>Pilotage d'indicateurs de formation</strong> et évaluation de l'efficacité</li>
+        <li>Extractions, <strong>comptes rendus</strong> et actions correctives</li>
+        <li>Coordination et suivi logistique des actions de formation</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <h3>Développement des compétences</h3>
+      <ul>
+        <li><strong>Accompagnement des collaborateurs</strong> dans leur progression</li>
+        <li>Écoutes et <strong>coaching</strong> individuels</li>
+        <li>Parcours d'intégration des nouveaux arrivants (1 à 5 semaines)</li>
+        <li>Accompagnement terrain et montée en compétence des équipes</li>
+        <li>Participation aux <strong>séances de recrutement</strong></li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <h3>Posture &amp; organisation</h3>
+      <ul>
+        <li>Fidélisation et animation d'équipes</li>
+        <li>Leadership · Sens de la communication</li>
+        <li>Organisation · Gestion de planning de salles</li>
+        <li>Capacité d'adaptation · Autonomie</li>
+        <li>Relation client · Vulgarisation technique</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════ LANGUES ══════════ -->
+  <h2 class="sec">Langues</h2>
+  <div class="pills">
+    <span class="pill">Français</span>
+    <span class="pill">Anglais</span>
+    <span class="pill">Arabe</span>
+  </div>
+
+  <!-- ══════════ EXPÉRIENCES ══════════ -->
+  <h2 class="sec">Expériences professionnelles</h2>
+
+  <!-- ─────────── 07ZR ─────────── -->
+  <article class="xp">
+    <div class="xp-head">
+      <div class="xp-left">
+        <!-- LOGO 07ZR : remplacez ce <svg> par <img src="logo-07zr.png" style="height:24px"> -->
+        <span class="logo">
+          <svg width="84" height="26" viewBox="0 0 84 26" role="img" aria-label="07ZR">
+            <rect width="84" height="26" rx="6" fill="#0a2463"/>
+            <text x="42" y="18" text-anchor="middle"
+                  font-family="Segoe UI, Arial, sans-serif"
+                  font-size="14" font-weight="800"
+                  fill="#ffffff" letter-spacing="0.5">07ZR</text>
+          </svg>
+        </span>
+        <div>
+          <h3 class="xp-role">Formateur Produits, Ventes &amp; Outils Data — 07ZR</h3>
+          <p class="xp-sub">Formation &amp; ingénierie pédagogique · E-learning · Développement des compétences</p>
+        </div>
+      </div>
+      <span class="xp-date">Juin 2026 – Aujourd'hui</span>
+    </div>
+    <ul class="xp-list">
+      <li><strong>Identification des besoins en formation</strong> des équipes commerciales et SAV, et <strong>contribution à l'élaboration du plan de formation</strong> (produits, outils, techniques de vente, rétention).</li>
+      <li><strong>Coordination et suivi des actions de formation</strong> : planning, organisation des sessions, logistique, mobilisation des participants.</li>
+      <li><strong>Déploiement de parcours e-learning</strong> : administration de la plateforme, création des modules, gestion des profils et des inscriptions, quiz d'évaluation, extraction et <strong>comptes rendus de passage</strong>.</li>
+      <li><strong>Suivi des indicateurs de formation et évaluation de leur efficacité</strong> : taux d'adoption des outils, qualité des réponses SAV, progression des ventes ; ajustement des programmes en conséquence.</li>
+      <li><strong>Conception et animation de formations produits</strong> pour les équipes commerciales et SAV : pneumatiques, pièces détachées, jantes, lubrifiants, batteries et équipements.</li>
+      <li><strong>Formation des équipes commerciales</strong> aux techniques de vente B2B et à la maîtrise de l'offre 07ZR : argumentaires produits, positionnement prix, gestion du portefeuille client.</li>
+      <li><strong>Montée en compétences du SAV</strong> : traitement des demandes techniques, gestion des retours, résolution des litiges et <strong>rétention / fidélisation client</strong>.</li>
+      <li><strong>Déploiement et formation sur les outils de données techniques automobiles</strong> :
+        <ul>
+          <li><strong>WorkshopData / HaynesPro</strong> : données OEM, temps de réparation, schémas électriques, diagnostic de pannes, spécifications lubrifiants et fluides, modules VESA et codes défauts.</li>
+          <li><strong>Workshop Data (atelier)</strong> : intégration des données techniques dans les processus quotidiens des équipes.</li>
+        </ul>
+      </li>
+      <li><strong>Création de supports pédagogiques</strong> (modules e-learning, guides pratiques, fiches produits, quiz) et animation de sessions en présentiel et à distance.</li>
+    </ul>
+  </article>
+
+  <!-- ─────────── TERSEA ─────────── -->
+  <article class="xp">
+    <div class="xp-head">
+      <div class="xp-left">
+        <span class="logo"><span class="brand" style="background:#1a4f8b">TERSEA GROUP</span></span>
+        <div>
+          <h3 class="xp-role">Formateur Télévente — Tersea</h3>
+          <p class="xp-sub">Formation initiale &amp; continue · E-learning · Orange (Lead / Fibre / Mobile) · Canal+</p>
+        </div>
+      </div>
+      <span class="xp-date">Août 2025 – Mai 2026</span>
+    </div>
+    <ul class="xp-list">
+      <li>Formateur sur les activités <strong>télévente Orange</strong> : Lead / Fibre / Mobile / Canal+ — <strong>Formateur Canal+</strong>.</li>
+      <li>Animation des formations initiales pour les nouveaux collaborateurs sur des <strong>parcours allant d'1 à 5 semaines</strong> selon le produit.</li>
+      <li>Élaboration des <strong>livrables de formation</strong> et animation des formations continues pour assurer la montée en compétences des collaborateurs.</li>
+      <li><strong>Gestion des quiz sur la plateforme e-learning</strong> et analyse des résultats · <strong>Écoutes &amp; coaching</strong> individuels.</li>
+    </ul>
+  </article>
+
+  <!-- ─────────── KONECTA ─────────── -->
+  <article class="xp">
+    <div class="xp-head">
+      <div class="xp-left">
+        <span class="logo"><span class="brand" style="background:#d81f26">konecta</span></span>
+        <div>
+          <h3 class="xp-role">Formateur — Konecta Group</h3>
+          <p class="xp-sub">Formateur multi-clients : Orange, OCS, Bouygues, Center Parcs, BTBD, VOO · e-learning &amp; habilitations</p>
+        </div>
+      </div>
+      <span class="xp-date">Déc. 2013 – Août 2025</span>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#ff7900">ORANGE</span>
+        <span class="sub-role">Formateur Orange — Service technique</span>
+      </div>
+      <ul>
+        <li>Formation sur les équipements Box, ONT, décodeurs, CPL, Clé TV.</li>
+        <li>Formation réseau physique (xDSL, Fibre optique) ; diagnostic des pannes (synchronisation, connexion, navigation, voix, TV, mail…).</li>
+        <li>Utilisation CRM et outils de diagnostic Orange.</li>
+        <li>Formation N2 et N3 : traitement des remontées pour dysfonctionnements serveurs.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#111;color:#ff7900">OCS</span>
+        <span class="sub-role">Formateur OCS <em style="font-weight:400;color:#5c6270">(démarrage d'activité)</em></span>
+      </div>
+      <ul>
+        <li>Traitement des demandes relatives au fonctionnement de l'application OCS.</li>
+        <li>Traitement des demandes d'authentification.</li>
+        <li>Traitement des problèmes de qualité d'image et de son.</li>
+        <li>Remontées pour les problèmes de plateformes de services · Utilisation CRM et outils OCS.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#ff7900">ORANGE</span>
+        <span class="sub-role">Formateur Orange — Service commercial <em style="font-weight:400;color:#5c6270">(démarrage d'activité)</em></span>
+      </div>
+      <ul>
+        <li>Présentation des offres Orange.</li>
+        <li>Souscriptions et ouvertures de ligne, suivi de commande.</li>
+        <li>Résiliations, changements d'offres et migrations vers la fibre optique.</li>
+        <li>Facturation (paiement, surconsommation…).</li>
+        <li>Gestion des réclamations et gestes commerciaux · Différents process métier.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#0095d9">BOUYGUES ENT.</span>
+        <span class="sub-role">Formateur Bouygues Télécom Entreprise <em style="font-weight:400;color:#5c6270">(démarrage d'activité)</em></span>
+      </div>
+      <ul>
+        <li>Mise à jour des modules de formation et synopsis.</li>
+        <li>Les différents types d'offres Bouygues Telecom.</li>
+        <li>Types de raccordements physiques (câbles) ; identifier les technologies xDSL / Fibre optique et leurs caractéristiques.</li>
+        <li>Éléments constituant un réseau informatique (rôle du routeur, fonctionnement des adresses IPv4).</li>
+        <li>Notions TCP / UDP / DHCP et DNS.</li>
+        <li>Fonctionnement des VLAN, principe de routage des données et du NAT.</li>
+        <li>Diagnostic réseau informatique (ping, ipconfig, traceroute…).</li>
+        <li>Fonctionnement des PBX / IPBX.</li>
+        <li>Administration des routeurs Cisco à distance (ouverture de ports, VLAN…).</li>
+        <li>Gestion des interventions avec les partenaires de Bouygues.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#00743f">CENTER PARCS</span>
+        <span class="sub-role">Formateur Center Parcs / Pierre &amp; Vacances <em style="font-weight:400;color:#5c6270">(démarrage d'activité)</em></span>
+      </div>
+      <ul>
+        <li>Présentation de tous les domaines Center Parcs.</li>
+        <li>Prestations et services proposés.</li>
+        <li>Typologies d'hébergements et services inclus.</li>
+        <li>Outil de réservation (AS400) : réservation des séjours et ajout des add-ons.</li>
+        <li>Traitement des cas de gestion (check-in, paiements, modifications, annulations…).</li>
+        <li>Traitement des réclamations et remboursements.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#1c3f75">BTBD</span>
+        <span class="sub-role">Formateur BTBD (Euro-Information) — Assistance tech mobile <em style="font-weight:400;color:#5c6270">(démarrage d'activité)</em></span>
+      </div>
+      <ul>
+        <li>Prestation du réseau mobile · Utilisation des outils réseau.</li>
+        <li>Diagnostic et traitement des anomalies Voix, Data, SMS, MMS.</li>
+        <li>Configuration des mobiles.</li>
+        <li>Gestion des locations et échanges de téléphone et accessoires.</li>
+        <li>Remontées Ericsson et opérateurs tiers · Formation Back-office.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#0095d9">BT DIGITAL</span>
+        <span class="sub-role">Formateur Bouygues Telecom Digital</span>
+      </div>
+      <ul>
+        <li>Spécificités et enjeux du canal Digital dans la relation client.</li>
+        <li>Les offres Bouygues Telecom et les valeurs de l'entreprise.</li>
+        <li>Les réseaux fixes et mobiles · Outils du SI Bouygues Telecom.</li>
+        <li>Process métier (suivi de commandes, rétention, résiliation…) · Assistance technique mobile.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#00a0df">VOO</span>
+        <span class="sub-role">Formateur VOO</span>
+      </div>
+      <ul>
+        <li>Formation offres et produits VOO · Le matériel VOO.</li>
+        <li>Le réseau fixe (DOCSIS, HFC, mobile) · Outils et process métier.</li>
+        <li>Accompagnement terrain.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#3a3f4a">HABILITATIONS</span>
+        <span class="sub-role">Gestionnaire d'habilitations</span>
+      </div>
+      <ul>
+        <li>Gestion des logins et cartes d'accès auprès du DO pour l'ensemble des activités Bouygues (TLV / Impayé / Digital).</li>
+        <li>Gestion des droits applicatifs sur les logins.</li>
+        <li>Gestion, réinitialisation et blocage des accès.</li>
+        <li>Gestion des réserves et des pertes / vol.</li>
+        <li>Déclaration de pertes / vol de cartes · Sécurisation des badges réserve.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#3a3f4a">ANNEXES</span>
+        <span class="sub-role">Tâches annexes</span>
+      </div>
+      <ul>
+        <li>Gestion du planning des salles de formation.</li>
+        <li>Gestion des commandes &amp; stock de matériels et fournitures.</li>
+        <li>Participation aux séances de recrutement.</li>
+        <li>Participation aux instances avec les CDO (Comité de production, Comité de pilotage).</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head">
+        <span class="brand sm" style="background:#3a3f4a">E-LEARNING</span>
+        <span class="sub-role">Gestion E-learning</span>
+      </div>
+      <ul>
+        <li><strong>Administration des plateformes e-learning :</strong></li>
+        <li>Gestion des formations · Gestion des demandes de création de profil.</li>
+        <li>Réinitialisation des accès · Gestion des inscriptions aux formations.</li>
+        <li>Réalisation des extractions et comptes rendus de passage.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ══════════ FORMATION ══════════ -->
+  <h2 class="sec">Formation</h2>
+  <p class="formation-item">
+    <strong>2006 — Baccalauréat Lettres modernes</strong><br>
+    <span>Lycée Imame Al Boukhari, Casablanca, Maroc</span>
+  </p>
+
+  <!-- ══════════ CENTRES D'INTÉRÊT ══════════ -->
+  <h2 class="sec">Centres d'intérêt</h2>
+  <ul class="inline-list">
+    <li>Voyages · Sport (Football) · Lectures · Nouvelles technologies</li>
+  </ul>
+
+</div>
+</body>
+</html>
